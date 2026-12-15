@@ -2,6 +2,9 @@
 
 **AI4S（AI for Science）数据分析、可视化与可复现工作流项目**
 
+- 在线报告：https://zouxinya.github.io/ai4s-saline-carbon/
+- GitHub 仓库：https://github.com/ZOUXINYA/ai4s-saline-carbon
+
 本项目复现 Yang 等（2027）发表于 *Soil & Tillage Research* 的盐土 MAOM 研究，重点回答：仅使用公开的 27 个样本均值表和已发表统计量，能够重新验证什么？哪些结论仍依赖未公开的原始数据？
 
 ![报告网站预览](docs/preview.png)
