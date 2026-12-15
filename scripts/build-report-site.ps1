@@ -11,6 +11,7 @@ $downloadOut = Join-Path $docs 'assets\downloads'
 foreach ($dir in @($figureOut, $dataOut, $downloadOut)) {
   if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
 }
+[System.IO.File]::WriteAllBytes((Join-Path $docs '.nojekyll'), [byte[]]@())
 
 Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'results\figures') -Filter '*.svg' -File | ForEach-Object {
   Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $figureOut $_.Name) -Force
