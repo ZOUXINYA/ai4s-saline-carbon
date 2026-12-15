@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>盐土 MAOM 复现分析运行器</title>
+  <style>
+    :root{--bg:#f3f0e8;--surface:#fffdf8;--ink:#173b34;--muted:#687872;--line:#d9d6ca;--green:#5e946a;--coral:#df6b52;--accent:#d7f47b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.65}
+    main{width:min(1100px,calc(100% - 36px));margin:0 auto;padding:42px 0 70px}
+    .eyebrow{font:700 11px/1.3 Consolas,monospace;letter-spacing:.12em;color:#4f7652;margin:0 0 10px}
+    h1{font:800 clamp(32px,5vw,54px)/1.15 Georgia,"Songti SC",serif;margin:0 0 12px;letter-spacing:-.03em}
+    .lead{max-width:760px;color:var(--muted);margin:0 0 26px}
+    .status{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:16px 20px;margin-bottom:20px}
+    .status strong{color:var(--accent)}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(215,244,123,.15)}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px}
+    .card small{display:block;color:var(--muted);font-size:11px}.card strong{display:block;font:800 29px/1.2 Georgia,serif;margin-top:5px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px;margin-top:14px}
+    .panel h2{font:800 19px/1.4 Georgia,"Songti SC",serif;margin:0 0 12px}
+    .files{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;font:12px/1.7 Consolas,monospace;color:#455c55;word-break:break-all}
+    pre#analysis-output{display:none}
+    .error{background:#fbe8e2;color:#9c4336;border:1px solid #e9b3a5;border-radius:12px;padding:18px;white-space:pre-wrap}
+    @media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.files{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">SALINE-MAOM-REPRO · ANALYSIS RUNNER</p>
+    <h1>盐土 MAOM 复现分析运行器</h1>
+    <p class="lead">该页面直接调用 <strong>skills/saline-maom-repro/SKILL.md</strong> 对应的确定性分析实现。成功运行后，页面会把全部表格、JSON 和 SVG 图表打包到隐藏结果节点，供一键脚本写入项目。</p>
+    <div class="status" id="run-status"><span class="dot"></span><span>正在调用工作流并执行质量门槛…</span></div>
+    <div class="cards" id="summary-cards"></div>
+    <section class="panel">
+      <h2>输出文件</h2>
+      <div class="files" id="file-list"></div>
+    </section>
+    <section class="panel">
+      <h2>运行说明</h2>
+      <p class="small">本运行器只使用已提交到项目仓库的公开表格副本。重新计算结果与已发表统计量的重绘结果在文件、字段和图表中均保留来源标签。</p>
+    </section>
+    <pre id="analysis-output" aria-hidden="true"></pre>
+  </main>
+  <script src="../data/processed/datasets.js"></script>
+  <script src="analyze.js"></script>
+  <script src="charts.js"></script>
+  <script src="runner.js"></script>
+</body>
+</html>

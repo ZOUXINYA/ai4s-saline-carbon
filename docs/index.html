@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="基于 Yang et al. (2027) 公开数据的盐土 MAOM 证据复现、统计审计与可复现工作流。">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>盐土碳转化 · 公开数据复现与证据审计</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13M7 12l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+  </svg>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">SC</span>
+        <span class="brand-copy">
+          <small>AI4S · REPRODUCIBILITY AUDIT</small>
+          <strong>盐土碳转化 · 公开数据复现</strong>
+        </span>
+      </a>
+      <nav class="primary-nav" id="primaryNav" aria-label="主要导航">
+        <a href="#boundary">数据边界</a>
+        <a href="#salinity">盐分画像</a>
+        <a href="#correlation">关联热图</a>
+        <a href="#vif">共线性</a>
+        <a href="#maom">MAOM 证据</a>
+        <a href="#workflow">复现工作流</a>
+      </nav>
+      <a class="nav-cta" href="#figures">查看 5 张图 <svg><use href="#i-arrow"></use></svg></a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="打开导航" aria-expanded="false"><svg><use href="#i-menu"></use></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> AI4S · PUBLIC-DATA REPRODUCIBILITY · 2026</p>
+        <h1>让公开数据，<br><em>重走一遍</em>盐土<br>固碳的证据链。</h1>
+        <p class="hero-lead">基于 Yang 等（2027）公开的 27 个土壤样本均值表，我们重新计算盐分—离子—土壤性质关联，并把“能够验证的结果”与“只能重绘的已发表统计量”清晰分开。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#correlation">查看核心发现 <svg><use href="#i-arrow"></use></svg></a>
+          <a class="button secondary" href="#workflow">打开复现工作流</a>
+        </div>
+        <div class="hero-meta" aria-label="项目规模">
+          <div><strong>27</strong><span>公开样本</span></div>
+          <div><strong>27</strong><span>相关检验</span></div>
+          <div><strong>5</strong><span>矢量图表</span></div>
+          <div><strong>1</strong><span>可复用 SKILL</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Ca²⁺/Mg²⁺ 与 Na⁺ 影响 MAOM 的证据路径示意">
+        <div class="visual-glow"></div>
+        <div class="evidence-node node-salt">
+          <small>DRIVER</small>
+          <strong>Ca²⁺ · Mg²⁺</strong>
+          <span>二价阳离子占优</span>
+        </div>
+        <div class="evidence-node node-na">
+          <small>COUNTER</small>
+          <strong>Na⁺</strong>
+          <span>反向证据</span>
+        </div>
+        <div class="path-stack">
+          <div class="path-chip"><span>01</span>DOM 质量与矿物碳泵</div>
+          <div class="path-chip"><span>02</span>微生物碳泵与 CUE</div>
+          <div class="path-chip"><span>03</span>阳离子桥接</div>
+        </div>
+        <div class="evidence-node node-maom">
+          <small>OUTCOME</small>
+          <strong>MAOM ↑</strong>
+          <span>矿物结合态有机质</span>
+        </div>
+        <div class="visual-caption">
+          <span class="pulse"></span>
+          原文报告机制框架 · 本项目未重新估计因果模型
+        </div>
+      </div>
+    </section>
+
+    <section class="status-band" aria-label="复现状态摘要">
+      <div class="status-cell good"><span>数据质量门槛</span><strong>7 / 7</strong><small>全部通过</small></div>
+      <div class="status-cell"><span>原始 p &lt; 0.05</span><strong>8 / 27</strong><small>探索性显著</small></div>
+      <div class="status-cell"><span>BH-FDR q &lt; 0.05</span><strong>6 / 27</strong><small>多重校正后</small></div>
+      <div class="status-cell"><span>方向一致性</span><strong>14 / 14</strong><small>与原文明确陈述一致</small></div>
+      <div class="status-cell accent"><span>证据原则</span><strong>可追溯</strong><small>重算与重绘分离</small></div>
+    </section>
+
+    <section class="section" id="boundary">
+      <div class="section-head">
+        <div>
+          <p class="section-index">01 · EVIDENCE BOUNDARY</p>
+          <h2>先分清：什么是重算，什么是重绘</h2>
+        </div>
+        <p class="section-lead">科学复现的第一步不是画图，而是界定证据权限。公开均值可以重新计算，但不能冒充原始重复观测。</p>
+      </div>
+
+      <div class="boundary-layout">
+        <article class="paper-card">
+          <div class="paper-topline"><span>SOURCE PAPER</span><span>2027 · 267:107589</span></div>
+          <h3>Calcium and magnesium favor mineral-associated organic matter accrual in calcareous saline arable soils</h3>
+          <p class="paper-authors">Yu Yang, Ruiyue Lu, Yuanwei Wu, Ziquan Wang, Wanli Xu, Zhiguo Wang, Mallavarapu Megharaj, Haixia Tian, Wenxiang He</p>
+          <div class="paper-meta-grid">
+            <div><span>期刊</span><strong>Soil &amp; Tillage Research</strong></div>
+            <div><span>研究区</span><strong>新疆叶尔羌河流域</strong></div>
+            <div><span>公开样本</span><strong>27（另 3 个极端样本已剔除）</strong></div>
+            <div><span>DOI</span><strong>10.1016/j.still.2026.107589</strong></div>
+          </div>
+          <div class="paper-question">
+            <span>科学问题</span>
+            <p>仅使用公开的 27 个样本均值表和已发表汇总统计量，能在多大程度上重现“Ca²⁺/Mg²⁺ 促进、Na⁺ 抑制 MAOM 累积”的证据链？</p>
+          </div>
+          <a class="inline-link" href="https://doi.org/10.1016/j.still.2026.107589" target="_blank" rel="noreferrer">打开论文 DOI <svg><use href="#i-arrow"></use></svg></a>
+        </article>
+
+        <div class="evidence-switcher" id="evidenceSwitcher">
+          <div class="switch-tabs" role="tablist" aria-label="证据来源分类">
+            <button class="switch-tab active" type="button" role="tab" aria-selected="true" data-evidence="recomputed">公开均值重算</button>
+            <button class="switch-tab" type="button" role="tab" aria-selected="false" data-evidence="published">已发表统计量重绘</button>
+            <button class="switch-tab" type="button" role="tab" aria-selected="false" data-evidence="restricted">无法重估部分</button>
+          </div>
+          <div class="switch-panel active" data-evidence-panel="recomputed">
+            <span class="provenance-tag recomputed">RECOMPUTED · n = 27</span>
+            <h3>27 个样本均值可以支持的真实计算</h3>
+            <ul class="evidence-list">
+              <li><span>01</span><div><strong>盐分与离子画像</strong><small>Table 1：ECe、EC1:5、6 组离子指标、ESP 与盐分等级</small></div></li>
+              <li><span>02</span><div><strong>盐分—土壤性质相关</strong><small>Table 1 + Table S1：3 个驱动因子 × 9 项土壤性质</small></div></li>
+              <li><span>03</span><div><strong>共线性诊断</strong><small>6 个离子预测因子的容忍度与 VIF</small></div></li>
+              <li><span>04</span><div><strong>标准化 PCA</strong><small>7 个盐分与离子指标的样本得分和载荷</small></div></li>
+            </ul>
+          </div>
+          <div class="switch-panel" data-evidence-panel="published">
+            <span class="provenance-tag published">REPLOTTED · PUBLISHED TABLES</span>
+            <h3>公开表可重绘、但未由本项目重新估计的结果</h3>
+            <ul class="evidence-list">
+              <li><span>01</span><div><strong>补充 Table S2</strong><small>EC1:5 与主要盐分离子的容忍度和 VIF 已发表值</small></div></li>
+              <li><span>02</span><div><strong>补充 Table S3</strong><small>19 个变量的 R² 矩阵，用于重建 MAOM 关联排序</small></div></li>
+              <li><span>03</span><div><strong>正文报告的 VPA</strong><small>环境 43.0%、DOM 23.9%、微生物 23.1%、盐离子 10.0%</small></div></li>
+              <li><span>04</span><div><strong>正文关键统计量</strong><small>MAOM–Ca/Mg r = 0.381、p &lt; 0.001 等已报告数值</small></div></li>
+            </ul>
+          </div>
+          <div class="switch-panel" data-evidence-panel="restricted">
+            <span class="provenance-tag restricted">RESTRICTED · RAW DATA REQUIRED</span>
+            <h3>公开资料不足以独立重估的部分</h3>
+            <ul class="evidence-list">
+              <li><span>01</span><div><strong>样本级 POM、MAOM 与 DOM 光谱</strong><small>公开表未提供逐样本观测值</small></div></li>
+              <li><span>02</span><div><strong>四种外酶与 MBC / MBN / MBP</strong><small>无法独立重算酶矢量、CUE 与 kOM</small></div></li>
+              <li><span>03</span><div><strong>PLS-PM 与随机森林</strong><small>缺少完整原始数据，不能重新拟合路径系数与变量重要性</small></div></li>
+              <li><span>04</span><div><strong>VPA 独立重估</strong><small>正文报告值可重绘，但公开样本级因变量不足</small></div></li>
+            </ul>
+          </div>
+          <p class="switch-note"><strong>数据可用性原文：</strong>“Data will be made available on request.” 本项目不补造任何不可得的原始重复值。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="salinity">
+      <div class="section-head">
+        <div>
+          <p class="section-index">02 · SALINITY PROFILE</p>
+          <h2>盐度升高时，离子组成如何改变？</h2>
+        </div>
+        <p class="section-lead">27 个公开样本覆盖正常至极重盐分五个等级。点击等级，观察 Ca²⁺ + Mg²⁺、Na⁺、SO₄²⁻、Cl⁻ 与其他离子的相对组成。</p>
+      </div>
+
+      <div class="salinity-layout">
+        <div class="salinity-copy">
+          <p class="kicker">核心观察</p>
+          <h3>盐度上升伴随着<strong>硫酸盐占比扩张</strong>与<strong>钙镁占比收缩</strong>。</h3>
+          <p>在正常土壤中，Ca²⁺ + Mg²⁺ 占实测离子的 45.1%，SO₄²⁻ 占 26.9%；到极重盐土中，SO₄²⁻ 占比升至 56.4%，Ca²⁺ + Mg²⁺ 降至 26.2%。Na⁺ 在中高盐等级更突出，但极重盐土中反而低于高度盐土。</p>
+          <div class="mini-facts">
+            <div><strong>PC1</strong><span>EC1:5、Ca²⁺+Mg²⁺、SO₄²⁻、Cl⁻ 共同负载<br><b>解释 66.91%</b></span></div>
+            <div><strong>PC2</strong><span>Na⁺ 是主要区分变量<br><b>额外解释 14.77%</b></span></div>
+          </div>
+          <button class="figure-link" type="button" data-lightbox-src="assets/figures/fig1_salinity_ion_profile.svg" data-lightbox-title="图 1 · 盐分等级与离子指纹"><svg><use href="#i-expand"></use></svg> 查看完整 SVG 图 1</button>
+        </div>
+
+        <div class="salinity-explorer" aria-label="交互式盐分等级离子组成">
+          <div class="explorer-top">
+            <div><small>INTERACTIVE PROFILE</small><h3>盐分等级离子指纹</h3></div>
+            <span class="data-badge">Table 1 · n = 27</span>
+          </div>
+          <div class="class-tabs" id="classTabs" role="tablist" aria-label="选择盐分等级"></div>
+          <div class="profile-headline">
+            <div><span id="profileClass">正常</span><strong id="profileN">n = 2</strong></div>
+            <p id="profileInsight">Ca²⁺ + Mg²⁺ 为优势阳离子。</p>
+          </div>
+          <div class="profile-bars" id="profileBars"></div>
+          <div class="profile-legend">
+            <span><i class="dot ca"></i>Ca²⁺ + Mg²⁺</span>
+            <span><i class="dot na"></i>Na⁺</span>
+            <span><i class="dot so4"></i>SO₄²⁻</span>
+            <span><i class="dot cl"></i>Cl⁻</span>
+            <span><i class="dot other"></i>其他</span>
+          </div>
+          <p class="explorer-note">按实测离子总量归一化；K⁺ 与 Cl⁻ 先由 mg kg⁻¹ 换算为 g kg⁻¹；其他包括 K⁺ 与 HCO₃⁻/CO₃²⁻。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="correlation">
+      <div class="section-head">
+        <div>
+          <p class="section-index">03 · RECOMPUTED ASSOCIATIONS</p>
+          <h2>重新计算：谁与盐分和离子共同变化？</h2>
+        </div>
+        <p class="section-lead">点击热图中的任意单元格，查看样本量、Pearson r、R²、95% 置信区间、原始 p 值与 BH-FDR q 值。</p>
+      </div>
+
+      <div class="correlation-layout">
+        <div class="heatmap-card">
+          <div class="chart-head">
+            <div><small>CLICKABLE HEATMAP</small><h3>盐分驱动因子 × 土壤性质</h3></div>
+            <div class="heat-legend">
+              <span><i class="neg"></i>负相关</span>
+              <span><i class="pos"></i>正相关</span>
+              <span><b>*</b> 原始 p &lt; 0.05</span>
+              <span><b>†</b> BH q &lt; 0.05</span>
+            </div>
+          </div>
+          <div class="heatmap-scroll">
+            <div class="heatmap" id="heatmap" role="grid" aria-label="盐分与土壤性质相关系数热图"></div>
+          </div>
+          <p class="chart-foot">来源：Table 1 + Table S1 的 27 个样本均值；相关不等于因果。</p>
+        </div>
+
+        <aside class="cell-detail" id="cellDetail" aria-live="polite">
+          <span class="detail-provenance">RECOMPUTED</span>
+          <p class="detail-pair" id="detailPair">EC1:5 × pH</p>
+          <div class="detail-r"><strong id="detailR">−0.52</strong><span>Pearson r</span></div>
+          <div class="detail-grid">
+            <div><span>n</span><strong id="detailN">27</strong></div>
+            <div><span>R²</span><strong id="detailR2">0.275</strong></div>
+            <div><span>原始 p</span><strong id="detailP">0.0050</strong></div>
+            <div><span>BH q</span><strong id="detailQ">0.0225</strong></div>
+          </div>
+          <div class="ci-box"><span>95% 置信区间</span><strong id="detailCI">[−0.76, −0.18]</strong></div>
+          <div class="detail-flags" id="detailFlags"></div>
+          <p class="detail-note" id="detailNote">与原文明确报告的方向一致。点击其他单元格继续查看。</p>
+        </aside>
+      </div>
+
+      <div class="finding-strip">
+        <div><span>FDR 后保持显著</span><strong>6 组</strong><small>全部属于 EC1:5 或 Ca²⁺ + Mg²⁺</small></div>
+        <div><span>pH</span><strong>负相关</strong><small>r = −0.524 与 −0.597</small></div>
+        <div><span>NH₄⁺-N</span><strong>强正相关</strong><small>r = 0.821 与 0.842</small></div>
+        <div><span>粉粒 + 黏粒</span><strong>正相关</strong><small>r = 0.645 与 0.697</small></div>
+        <div class="muted"><span>Na⁺ 的提示</span><strong>校正后减弱</strong><small>TN、CEC 原始 p &lt; 0.05，q &gt; 0.05</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="vif">
+      <div class="section-head">
+        <div>
+          <p class="section-index">04 · COLLINEARITY AUDIT</p>
+          <h2>均值重算，能否复现已发表的 VIF？</h2>
+        </div>
+        <p class="section-lead">VIF 越高，说明该离子与其他离子共享的信息越多。切换图形，比较 27 个样本均值重算值与补充 Table S2 的已发表值。</p>
+      </div>
+
+      <div class="vif-layout">
+        <div class="vif-card">
+          <div class="chart-head">
+            <div><small>COLLINEARITY DIAGNOSTICS</small><h3>容忍度与方差膨胀因子</h3></div>
+            <div class="segmented" id="vifToggle" role="group" aria-label="切换 VIF 数据来源">
+              <button class="active" type="button" data-vif="comparison">对照</button>
+              <button type="button" data-vif="published">已发表</button>
+              <button type="button" data-vif="recomputed">重新计算</button>
+            </div>
+          </div>
+          <div class="vif-plot" id="vifPlot"></div>
+          <p class="chart-foot">阈值 VIF &gt; 10 视为高共线性；已发表数据来自 Table S2，重算数据来自 Table 1 的 27 个样本均值。</p>
+        </div>
+        <div class="vif-insight">
+          <p class="kicker">结果解读</p>
+          <h3>两组数据准确识别出<strong>相同的两个高共线性指标</strong>。</h3>
+          <div class="vif-highlights">
+            <div><span>Ca²⁺ + Mg²⁺</span><strong>12.54 <small>vs 12.09</small></strong><i style="--w:100%"></i></div>
+            <div><span>SO₄²⁻</span><strong>11.08 <small>vs 11.00</small></strong><i style="--w:88%"></i></div>
+            <div class="safe"><span>Na⁺</span><strong>1.25 <small>vs 1.25</small></strong><i style="--w:10%"></i></div>
+            <div class="safe"><span>K⁺</span><strong>1.78 <small>vs 1.78</small></strong><i style="--w:14%"></i></div>
+          </div>
+          <p>最大绝对差仅为 0.45 个 VIF 单位。均值重算保留了离子间的共线性结构，也说明 Na⁺ 相对独立于主盐度轴。</p>
+          <button class="figure-link" type="button" data-lightbox-src="assets/figures/fig3_vif_validation.svg" data-lightbox-title="图 3 · 共线性审计"><svg><use href="#i-expand"></use></svg> 查看完整 SVG 图 3</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="maom">
+      <div class="section-head">
+        <div>
+          <p class="section-index">05 · REPLOTTED PUBLISHED EVIDENCE</p>
+          <h2>MAOM 的关联结构：已发表证据重绘</h2>
+        </div>
+        <p class="section-lead">以下结果直接来自补充 Table S3 与正文报告的 VPA 数值。它们用于重建证据结构，不冒充本项目从原始观测重新估计。</p>
+      </div>
+
+      <div class="published-switch">
+        <div class="big-toggle" id="publishedToggle" role="tablist" aria-label="切换已发表证据视图">
+          <button class="active" type="button" role="tab" aria-selected="true" data-published="ranking"><span>01</span>MAOM 的 R² 排序</button>
+          <button type="button" role="tab" aria-selected="false" data-published="vpa"><span>02</span>VPA 变异解释</button>
+        </div>
+        <span class="provenance-tag published">REPLOTTED · NOT RE-ESTIMATED</span>
+      </div>
+
+      <div class="published-panel active" id="rankingPanel" data-published-panel="ranking">
+        <div class="ranking-toolbar">
+          <div>
+            <h3>与 MAOM 关联最强的变量</h3>
+            <p>条形长度为 √R²，仅表示关联强度，不含正负方向。</p>
+          </div>
+          <div class="filter-group" id="rankFilters" role="group" aria-label="筛选 MAOM 关联强度">
+            <button class="active" type="button" data-filter="all">全部 18</button>
+            <button type="button" data-filter="high">强关联 R² ≥ 0.4</button>
+            <button type="button" data-filter="mid">中等 0.2–0.4</button>
+            <button type="button" data-filter="low">较弱 &lt; 0.2</button>
+          </div>
+        </div>
+        <div class="rank-layout">
+          <div class="rank-list" id="rankList"></div>
+          <aside class="rank-aside">
+            <span class="aside-index">TOP 6</span>
+            <h3>矿物保护与有机质基质共同出现</h3>
+            <p>SOM、CEC、粉粒 + 黏粒和 TN 位居前列；DOM 光谱指标 SUVA₂₈₀、SUVA₂₆₀、SUVA₂₅₄ 紧随其后。</p>
+            <div class="rank-note">
+              <strong>不能从本表推断方向</strong>
+              <p>Table S3 只给出 R²。知道“关联有多强”不等于知道“谁促进谁”。</p>
+            </div>
+            <button class="figure-link" type="button" data-lightbox-src="assets/figures/fig4_maom_evidence_ranking.svg" data-lightbox-title="图 4 · MAOM 关联证据排序"><svg><use href="#i-expand"></use></svg> 查看完整 SVG 图 4</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="published-panel" id="vpaPanel" data-published-panel="vpa">
+        <div class="vpa-layout">
+          <div class="vpa-bars">
+            <small>VARIANCE PARTITIONING · REPORTED IN SECTION 3.6</small>
+            <h3>谁解释了 MAOM 的变异？</h3>
+            <div class="vpa-row"><span>环境因子</span><div><i style="--w:86%"></i></div><strong>43.0%</strong></div>
+            <div class="vpa-row purple"><span>DOM 特征</span><div><i style="--w:48%"></i></div><strong>23.9%</strong></div>
+            <div class="vpa-row gold"><span>微生物性状</span><div><i style="--w:46%"></i></div><strong>23.1%</strong></div>
+            <div class="vpa-row coral"><span>盐离子</span><div><i style="--w:20%"></i></div><strong>10.0%</strong></div>
+            <p class="chart-foot">数值直接转录自论文正文；本项目没有重新拟合 VPA。</p>
+          </div>
+          <div class="vpa-reading">
+            <p class="kicker">如何阅读</p>
+            <h3>盐离子的“直接解释比例”最低，并不意味着它不重要。</h3>
+            <p>原文据此提出：盐离子更可能通过改变环境条件、微生物过程和 DOM 特征产生<strong>间接效应</strong>。这与重新计算中 Ca²⁺ + Mg²⁺ 与 pH、NH₄⁺-N、粉粒 + 黏粒的强关联相互呼应，但间接路径仍需原始数据和实验验证。</p>
+            <div class="vpa-callout"><span>43.0%</span><p>环境因子是解释比例最高的一组预测变量，其次是 DOM 特征与微生物性状。</p></div>
+            <button class="figure-link" type="button" data-lightbox-src="assets/figures/fig5_vpa_mechanism.svg" data-lightbox-title="图 5 · VPA 与机制证据"><svg><use href="#i-expand"></use></svg> 查看完整 SVG 图 5</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mechanism-section" id="mechanism">
+      <div class="section-head light">
+        <div>
+          <p class="section-index">06 · MECHANISM MAP</p>
+          <h2>原文如何把统计关联组织成三条路径？</h2>
+        </div>
+        <p class="section-lead">点击路径卡片查看“原文解释、本项目能核验什么、仍缺什么”。以下机制属于作者基于原文数据提出的解释框架，不是本项目估计出的因果效应。</p>
+      </div>
+
+      <div class="mechanism-grid" id="mechanismGrid">
+        <button class="mechanism-card active" type="button" data-mechanism="0" aria-expanded="true">
+          <span class="m-index">PATH 01</span>
+          <div class="m-node">Ca²⁺ / Mg²⁺</div>
+          <div class="m-arrow">→</div>
+          <div class="m-content"><h3>DOM 质量与矿物碳泵</h3><p>DOM 浓度降低、芳香性与分子量提高，使有机质更难被微生物分解，并更易被矿物表面吸附。</p><div class="m-evidence"><span>已发表汇总统计</span><span>公开数据仅部分可核验</span></div></div>
+        </button>
+        <button class="mechanism-card" type="button" data-mechanism="1" aria-expanded="false">
+          <span class="m-index">PATH 02</span>
+          <div class="m-node violet">Ca²⁺ / Mg²⁺</div>
+          <div class="m-arrow">→</div>
+          <div class="m-content"><h3>微生物碳泵与 CUE</h3><p>C 限制增强而 P 限制缓解，可能提高微生物碳利用效率，促进微生物生物量、残体形成与稳定碳累积。</p><div class="m-evidence"><span>已发表模型结果</span><span>外酶与 CUE 数据未公开</span></div></div>
+        </button>
+        <button class="mechanism-card" type="button" data-mechanism="2" aria-expanded="false">
+          <span class="m-index">PATH 03</span>
+          <div class="m-node blue">Ca²⁺ / Mg²⁺</div>
+          <div class="m-arrow">→</div>
+          <div class="m-content"><h3>阳离子桥接</h3><p>二价阳离子作为桥接剂，促进微生物来源产物及难降解 DOM 在矿物表面的吸附和稳定化。</p><div class="m-evidence"><span>原文 PLS-PM 与讨论</span><span>需原始数据重估</span></div></div>
+        </button>
+      </div>
+
+      <div class="mechanism-detail" id="mechanismDetail">
+        <div>
+          <span class="detail-label">原文解释</span>
+          <p id="mechExplain"></p>
+        </div>
+        <div>
+          <span class="detail-label">本项目核验</span>
+          <p id="mechVerify"></p>
+        </div>
+        <div>
+          <span class="detail-label">仍缺证据</span>
+          <p id="mechGap"></p>
+        </div>
+      </div>
+
+      <div class="sodium-banner">
+        <div class="sodium-pill">Na⁺<small>反向路径</small></div>
+        <div class="sodium-line"></div>
+        <div><p class="sodium-title">抑制微生物碳泵与矿物碳泵</p><p>原文认为 Na⁺ 可能降低 CUE、增加胶体分散并削弱有机质—矿物结合。重新计算中，Na⁺ 与 TN、CEC 呈负相关，但经 FDR 校正后未保持显著，提示该路径仍需要更完整的原始观测和实验验证。</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="section-head">
+        <div>
+          <p class="section-index">07 · REPRODUCIBLE WORKFLOW</p>
+          <h2>工作流不是提示词，而是一条可重跑的证据管线</h2>
+        </div>
+        <p class="section-lead">自建 SKILL 先规定输入、步骤、质量门槛与输出格式，再由分析代码实际调用。整个过程可在项目根目录重新执行。</p>
+      </div>
+
+      <div class="workflow-grid">
+        <div class="workflow-steps">
+          <article><span>01</span><div><h3>公开数据入库</h3><p>论文 Table 1、补充 Table S1–S3 与正文报告值按来源拆分保存。</p></div></article>
+          <article><span>02</span><div><h3>SKILL 建立规则</h3><p>定义 27 样本合并、单位换算、统计方法、证据标签和质量门槛。</p></div></article>
+          <article><span>03</span><div><h3>确定性计算</h3><p>Pearson、BH-FDR、VIF、PCA、R² 重建与 VPA 转录全部由浏览器端代码完成。</p></div></article>
+          <article><span>04</span><div><h3>图表与报告生成</h3><p>输出 10 份 CSV、5 张 SVG、结构化 JSON、运行清单和本报告。</p></div></article>
+          <article><span>05</span><div><h3>Pages 公开交付</h3><p>报告网页、图表、原始数据和 SKILL 入口统一打包到 docs。</p></div></article>
+        </div>
+
+        <div class="workflow-console">
+          <div class="console-bar"><span></span><span></span><span></span><small>PowerShell · project root</small></div>
+          <div class="console-body">
+            <p><span>PS&gt;</span> powershell -NoProfile -ExecutionPolicy Bypass <br>&nbsp;&nbsp;-File scripts/run-analysis.ps1</p>
+            <div class="console-output">
+              <div><b>✓</b> Bundled 27 Table 1 rows, 27 Table S1 rows</div>
+              <div><b>✓</b> ANALYSIS_OK: wrote 18 files</div>
+              <div><b>✓</b> validation=passed</div>
+              <div><b>✓</b> raw p&lt;0.05=8 · BH q&lt;0.05=6</div>
+              <div><b>✓</b> sign consistency=14/14</div>
+            </div>
+            <button class="copy-command" id="copyCommand" type="button"><svg><use href="#i-copy"></use></svg><span>复制运行命令</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-grid">
+        <article class="download-card featured">
+          <span class="file-type">SKILL.MD</span>
+          <h3>自建工作流定义</h3>
+          <p>输入规范、证据规则、分析步骤、质量门槛、输出清单与可复现命令。</p>
+          <a href="assets/downloads/SKILL.md" download><svg><use href="#i-down"></use></svg> 下载 SKILL.md</a>
+        </article>
+        <article class="download-card">
+          <span class="file-type">CSV · 27 ROWS</span>
+          <h3>合并后的样本均值表</h3>
+          <p>正文 Table 1 + 补充 Table S1，并含单位换算和离子占比派生字段。</p>
+          <a href="assets/downloads/merged_27_samples.csv" download><svg><use href="#i-down"></use></svg> 下载分析数据</a>
+        </article>
+        <article class="download-card">
+          <span class="file-type">CSV · 27 TESTS</span>
+          <h3>重新计算的相关性</h3>
+          <p>Pearson r、R²、95% CI、原始 p、BH-FDR q 与显著性标记。</p>
+          <a href="assets/downloads/recomputed_correlations.csv" download><svg><use href="#i-down"></use></svg> 下载统计表</a>
+        </article>
+        <article class="download-card">
+          <span class="file-type">LOG · AUDIT TRAIL</span>
+          <h3>工作流调用记录</h3>
+          <p>记录调用过程、门槛结果、修正质量问题与关键数值，保留完整审计轨迹。</p>
+          <a href="assets/downloads/skill-invocation.md" download><svg><use href="#i-down"></use></svg> 下载调用记录</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section figure-section" id="figures">
+      <div class="section-head">
+        <div>
+          <p class="section-index">08 · VECTOR FIGURE GALLERY</p>
+          <h2>五张可复用矢量图</h2>
+        </div>
+        <p class="section-lead">每张图都带有数据来源、样本量与来源模式。点击任意图卡可放大查看原始 SVG。</p>
+      </div>
+      <div class="figure-grid">
+        <button class="gallery-card wide" type="button" data-lightbox-src="assets/figures/fig1_salinity_ion_profile.svg" data-lightbox-title="图 1 · 盐分等级与离子指纹">
+          <img src="assets/figures/fig1_salinity_ion_profile.svg" alt="盐分等级与离子组成图">
+          <span><b>图 1</b> 盐分等级与离子指纹 <small>RECOMPUTED · n = 27</small></span>
+        </button>
+        <button class="gallery-card wide" type="button" data-lightbox-src="assets/figures/fig2_recomputed_environment_heatmap.svg" data-lightbox-title="图 2 · 盐分与土壤性质重新关联">
+          <img src="assets/figures/fig2_recomputed_environment_heatmap.svg" alt="重新计算的土壤性质相关热图">
+          <span><b>图 2</b> 土壤性质重新关联热图 <small>RECOMPUTED · 3 × 9</small></span>
+        </button>
+        <button class="gallery-card" type="button" data-lightbox-src="assets/figures/fig3_vif_validation.svg" data-lightbox-title="图 3 · 共线性审计">
+          <img src="assets/figures/fig3_vif_validation.svg" alt="VIF 共线性对照图">
+          <span><b>图 3</b> 共线性审计 <small>DUAL PROVENANCE</small></span>
+        </button>
+        <button class="gallery-card" type="button" data-lightbox-src="assets/figures/fig4_maom_evidence_ranking.svg" data-lightbox-title="图 4 · MAOM 关联证据排序">
+          <img src="assets/figures/fig4_maom_evidence_ranking.svg" alt="MAOM 关联 R² 排序图">
+          <span><b>图 4</b> MAOM 关联证据排序 <small>REPLOTTED · Table S3</small></span>
+        </button>
+        <button class="gallery-card wide" type="button" data-lightbox-src="assets/figures/fig5_vpa_mechanism.svg" data-lightbox-title="图 5 · VPA 与机制证据">
+          <img src="assets/figures/fig5_vpa_mechanism.svg" alt="VPA 与三条机制路径图">
+          <span><b>图 5</b> VPA 与三条机制路径 <small>REPLOTTED + REPORTED</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section conclusions" id="conclusions">
+      <div class="section-head">
+        <div>
+          <p class="section-index">09 · WHAT THE PUBLIC DATA CAN SAY</p>
+          <h2>结论与边界</h2>
+        </div>
+        <p class="section-lead">一个负责任的复现，不仅报告哪些结果重现了，也要明确哪些结论依然依赖未公开数据。</p>
+      </div>
+      <div class="conclusion-grid">
+        <article class="conclusion-card yes">
+          <span class="conclusion-mark">✓</span>
+          <small>公开数据可以支持</small>
+          <h3>离子组成与共线性结构被稳健重现</h3>
+          <p>SO₄²⁻ 随盐分等级扩张、Ca²⁺ + Mg²⁺ 与 SO₄²⁻高共线、Na⁺ 相对独立，且 14 组明确方向关系全部与原文一致。</p>
+        </article>
+        <article class="conclusion-card maybe">
+          <span class="conclusion-mark">≈</span>
+          <small>只能重绘，不能重估</small>
+          <h3>MAOM 关联排序与 VPA 比例可被准确重建</h3>
+          <p>SOM、CEC、粉粒 + 黏粒、TN 与芳香化指标在 Table S3 中位居前列，但公开资料不足以独立重跑 PLS-PM、随机森林或 VPA。</p>
+        </article>
+        <article class="conclusion-card no">
+          <span class="conclusion-mark">!</span>
+          <small>仍不能据此断言</small>
+          <h3>三条路径是机制假设，不是本项目证明的因果链</h3>
+          <p>缺少样本级 DOM、MAOM、外酶和微生物代谢观测，也没有控制实验；相关、路径模型与文献解释都不能替代因果识别。</p>
+        </article>
+      </div>
+      <div class="final-quote">
+        <span>“</span>
+        <p>可复现不等于“所有结果都能重新算一遍”；真正的可复现，是明确告诉别人<strong>每个数字从哪里来、经过了什么处理、在哪里必须停下</strong>。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand"><span class="brand-mark">SC</span><div><strong>盐土碳转化 · 公开数据复现</strong><small>AI4S Data Analysis &amp; Reproducibility Audit</small></div></div>
+      <p>原始论文：Yang et al. (2027), Soil &amp; Tillage Research, 267, 107589.<br>本项目仅复现公开表格与报告统计量，不代表原作者对复现结果的认可。</p>
+    </div>
+    <div class="footer-bottom"><span>Built with vanilla HTML/CSS/JavaScript · No external runtime dependencies</span><span>数据与图表来源均在页面中显式标注</span></div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="回到顶部"><svg><use href="#i-up"></use></svg></button>
+
+  <dialog class="lightbox" id="lightbox">
+    <div class="lightbox-head"><strong id="lightboxTitle">图表预览</strong><div><a id="lightboxDownload" href="#" download><svg><use href="#i-down"></use></svg> 下载 SVG</a><button id="lightboxClose" type="button" aria-label="关闭预览"><svg><use href="#i-close"></use></svg></button></div></div>
+    <div class="lightbox-body"><img id="lightboxImage" src="" alt=""></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">交互图表需要启用 JavaScript，静态图表与下载文件仍可直接访问。</div></noscript>
+  <script src="assets/data/chart-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

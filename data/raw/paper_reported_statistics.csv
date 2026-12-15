@@ -1,0 +1,14 @@
+id,category,variable_x,variable_y,statistic,value,unit_or_scale,p_value,source_location,note
+maom_ca_mg,association,Ca2+ + Mg2+,MAOM,Pearson_r,0.381,r,<0.001,Abstract,Reported by original paper
+pom_salinity,association,EC1:5,POM,nonlinear_R2,0.045,R2,<0.05,Section 3.2,Reported by original paper
+som_salinity,association,EC1:5,SOM,nonlinear_R2,0.105,R2,<0.01,Section 3.2,Reported by original paper
+maom_salinity,association,EC1:5,MAOM,nonlinear_R2,0.121,R2,<0.001,Section 3.2,Reported by original paper
+som_maom,association,SOM,MAOM,nonlinear_R2,0.780,R2,<0.001,Section 3.2,Reported by original paper
+vector_length_tercn,method_agreement,vector_length,imTER:C:N,linear_R2,0.908,R2,<0.001,Section 3.4,Reported by original paper
+vector_length_tercp,method_agreement,vector_length,imTER:C:P,linear_R2,0.787,R2,<0.001,Section 3.4,Reported by original paper
+ca_mg_vector_length,association,Ca2+ + Mg2+,vector_length,R2,0.225,R2,<0.001,Section 4.2,Reported by original paper
+ca_mg_vector_angle,association,Ca2+ + Mg2+,vector_angle,R2,0.208,R2,<0.001,Section 4.2,Reported by original paper
+vpa_environment,vpa,environmental_factors,MAOM,explained_variation,43.0,percent,,Section 3.6,Reported by original paper
+vpa_dom,vpa,DOM_characteristics,MAOM,explained_variation,23.9,percent,,Section 3.6,Reported by original paper
+vpa_microbial,vpa,microbial_traits,MAOM,explained_variation,23.1,percent,,Section 3.6,Reported by original paper
+vpa_salt_ions,vpa,salt_ions,MAOM,explained_variation,10.0,percent,,Section 3.6,Reported by original paper

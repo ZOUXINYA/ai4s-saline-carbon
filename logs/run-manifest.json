@@ -1,0 +1,157 @@
+{
+    "runAt":  "2026-12-15T22:12:32.2765208+08:00",
+    "workflow":  "skills/saline-maom-repro/SKILL.md",
+    "runner":  "analysis/run-analysis.html",
+    "browser":  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "summary":  {
+                    "validation":  "passed",
+                    "n":  27,
+                    "correlations":  27,
+                    "rawSignificant":  8,
+                    "fdrSignificant":  6,
+                    "signAuditConsistent":  14,
+                    "signAuditTotal":  14,
+                    "highVifRecomputed":  [
+                                              "Ca²⁺ + Mg²⁺",
+                                              "SO₄²⁻"
+                                          ],
+                    "pcaPc1Variance":  66.91209139230742,
+                    "pcaPc2Variance":  14.765360471009412,
+                    "maomTopVariables":  [
+                                             {
+                                                 "rank":  1,
+                                                 "variable":  "SOM",
+                                                 "r2":  0.783,
+                                                 "sqrt_r2":  0.8848728722251575,
+                                                 "provenance":  "replotted_from_published_table_s3"
+                                             },
+                                             {
+                                                 "rank":  2,
+                                                 "variable":  "CEC",
+                                                 "r2":  0.64,
+                                                 "sqrt_r2":  0.8,
+                                                 "provenance":  "replotted_from_published_table_s3"
+                                             },
+                                             {
+                                                 "rank":  3,
+                                                 "variable":  "SiltClay",
+                                                 "r2":  0.601,
+                                                 "sqrt_r2":  0.7752418977325722,
+                                                 "provenance":  "replotted_from_published_table_s3"
+                                             },
+                                             {
+                                                 "rank":  4,
+                                                 "variable":  "TN",
+                                                 "r2":  0.482,
+                                                 "sqrt_r2":  0.6942621983083913,
+                                                 "provenance":  "replotted_from_published_table_s3"
+                                             },
+                                             {
+                                                 "rank":  5,
+                                                 "variable":  "SUVA280",
+                                                 "r2":  0.44,
+                                                 "sqrt_r2":  0.6633249580710799,
+                                                 "provenance":  "replotted_from_published_table_s3"
+                                             },
+                                             {
+                                                 "rank":  6,
+                                                 "variable":  "SUVA260",
+                                                 "r2":  0.378,
+                                                 "sqrt_r2":  0.6148170459575759,
+                                                 "provenance":  "replotted_from_published_table_s3"
+                                             }
+                                         ]
+                },
+    "files":  [
+                  {
+                      "path":  "data/processed/validation-report.json",
+                      "bytes":  772,
+                      "sha256":  "922d6ccd03e2449e311d38cb3026586bccced66545262b1a0c45eb1642809a3f"
+                  },
+                  {
+                      "path":  "data/processed/merged_27_samples.csv",
+                      "bytes":  8370,
+                      "sha256":  "6eb51cf6e245b6e82994568196a4b8fd636fce3cba6979a9d5931f0ec92a1def"
+                  },
+                  {
+                      "path":  "results/tables/descriptive_statistics.csv",
+                      "bytes":  11382,
+                      "sha256":  "1c63fea41006fd1144fa536e1d9eac6199f59a97f097359e6d79d4be3bb65e9f"
+                  },
+                  {
+                      "path":  "results/tables/recomputed_correlations.csv",
+                      "bytes":  6876,
+                      "sha256":  "fe2592f2ff7f929e38f1c8b50bd26e29925274d24cedd14b3ea9d70a6c2cec29"
+                  },
+                  {
+                      "path":  "results/tables/sign_consistency_audit.csv",
+                      "bytes":  2085,
+                      "sha256":  "4423baebb91f29d30d1a6f1cc50b493da0500eac5577cd81761f7640e3afa531"
+                  },
+                  {
+                      "path":  "results/tables/recomputed_vif.csv",
+                      "bytes":  605,
+                      "sha256":  "97f9fb0c752ceb73d79fa2e86091ab6dfb3cf07461e79b8d56b508d9d1791448"
+                  },
+                  {
+                      "path":  "results/tables/vif_comparison.csv",
+                      "bytes":  1026,
+                      "sha256":  "a62d6eb08a959d966906f38e19dc45fca6c2ff8a161519e904c7a349c15d9609"
+                  },
+                  {
+                      "path":  "results/tables/pca_loadings.csv",
+                      "bytes":  2666,
+                      "sha256":  "ae5915e220d0b8a2d276c0c544225226dd5cc1da58fd1d5eaf650d0a4fcb8f37"
+                  },
+                  {
+                      "path":  "results/tables/pca_scores.csv",
+                      "bytes":  4214,
+                      "sha256":  "9cfd07c13837be6fb631b32abc1194cbd225d57be3fe061468d158288ffd4385"
+                  },
+                  {
+                      "path":  "results/tables/pca_variance.csv",
+                      "bytes":  464,
+                      "sha256":  "d09ce7d667100450be46546fcb49d6970c20072c3bb99213c38c7c366cce7adc"
+                  },
+                  {
+                      "path":  "results/tables/maom_r2_ranking.csv",
+                      "bytes":  1224,
+                      "sha256":  "470f5c399cbb2d59a05ba18736219ec96ef4019d006745a3b068894619b7b363"
+                  },
+                  {
+                      "path":  "results/tables/vpa_values.csv",
+                      "bytes":  379,
+                      "sha256":  "67dd4496799d88905d02a695bfe819b81881f0d78a85b1ddaeec23cc54d6af1e"
+                  },
+                  {
+                      "path":  "results/tables/chart-data.json",
+                      "bytes":  81449,
+                      "sha256":  "b0580f3466b631a9b5a627956a91c3c0404bc7b12eeb1f8008cb1f7bb177afc2"
+                  },
+                  {
+                      "path":  "results/figures/fig1_salinity_ion_profile.svg",
+                      "bytes":  9835,
+                      "sha256":  "30350e710e6cb6fed772ad4c4470b9e33d4fab706a7b5a6f08e5b3433d237fea"
+                  },
+                  {
+                      "path":  "results/figures/fig2_recomputed_environment_heatmap.svg",
+                      "bytes":  10005,
+                      "sha256":  "f1edb4fa6b12fdbadb8c11adf780155509040d7f4f573db48769494537d4d65c"
+                  },
+                  {
+                      "path":  "results/figures/fig3_vif_validation.svg",
+                      "bytes":  6440,
+                      "sha256":  "2aadcf031d3cd578466688b826cb62e08319a166687e372bda3ec65d0f8c8aec"
+                  },
+                  {
+                      "path":  "results/figures/fig4_maom_evidence_ranking.svg",
+                      "bytes":  11742,
+                      "sha256":  "58c91b3a25329d3328ce3faadfd74841add40356bac3d78cbcc541e39b5933d2"
+                  },
+                  {
+                      "path":  "results/figures/fig5_vpa_mechanism.svg",
+                      "bytes":  8233,
+                      "sha256":  "465437a5069492b8b06be077c9195571716fae38911f7ade5f59c1b3a870e585"
+                  }
+              ]
+}

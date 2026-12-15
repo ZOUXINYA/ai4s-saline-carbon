@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "generatedBy": "skills/saline-maom-repro/SKILL.md",
+  "nTable1": 27,
+  "nTableS1": 27,
+  "nMerged": 27,
+  "expectedN": 27,
+  "duplicateTable1": [],
+  "duplicateTableS1": [],
+  "unmatchedTable1": [],
+  "unmatchedTableS1": [],
+  "missingRequired": [],
+  "rangeIssues": [],
+  "sdIssues": [],
+  "classCounts": {
+    "Normal": 2,
+    "Saline_I": 4,
+    "Saline_II": 8,
+    "Saline_III": 8,
+    "Saline_IV": 5
+  },
+  "expectedClassCounts": {
+    "Normal": 2,
+    "Saline_I": 4,
+    "Saline_II": 8,
+    "Saline_III": 8,
+    "Saline_IV": 5
+  },
+  "gates": {
+    "rowCounts": true,
+    "uniqueIds": true,
+    "allMatched": true,
+    "completeRequiredValues": true,
+    "rangesValid": true,
+    "sdNonNegative": true,
+    "salinityClassCounts": true
+  }
+}

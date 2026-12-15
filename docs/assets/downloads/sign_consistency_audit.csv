@@ -1,0 +1,15 @@
+driver,driver_label,soil_property,soil_label,expected_direction,recomputed_r,p_value,q_value,status,significant_raw
+ec1_5_ds_m,EC1:5,ph_mean,pH,negative,-0.5242858207516318,0.004996987009240698,0.02248644154158314,consistent_direction,true
+ec1_5_ds_m,EC1:5,som_g_kg_mean,SOM,positive,0.3671945969675253,0.05954613065661296,0.17863839196983888,consistent_direction,false
+ec1_5_ds_m,EC1:5,nh4_n_mg_kg_mean,NH₄⁺-N,positive,0.8212041523205431,1.5334084070551619e-7,0.0000020701013495244684,consistent_direction,true
+ec1_5_ds_m,EC1:5,no3_n_mg_kg_mean,NO₃⁻-N,negative,-0.2780218388569649,0.16027499689897873,0.3371527984893366,consistent_direction,false
+ec1_5_ds_m,EC1:5,tp_g_kg_mean,TP,negative,-0.2767136865808913,0.16233282890227319,0.3371527984893366,consistent_direction,false
+ec1_5_ds_m,EC1:5,silt_clay_pct_mean,粉粒 + 黏粒,positive,0.6445369451923243,0.0002847501459527802,0.0019220634851812664,consistent_direction,true
+ca_mg_g_kg,Ca²⁺ + Mg²⁺,ph_mean,pH,negative,-0.5974676994133602,0.0009994561868345454,0.0053970634089065455,consistent_direction,true
+ca_mg_g_kg,Ca²⁺ + Mg²⁺,nh4_n_mg_kg_mean,NH₄⁺-N,positive,0.8416114447037649,3.789946701293795e-8,0.0000010232856093493247,consistent_direction,true
+ca_mg_g_kg,Ca²⁺ + Mg²⁺,no3_n_mg_kg_mean,NO₃⁻-N,negative,-0.2144525098614968,0.282751597424584,0.4771433206539855,consistent_direction,false
+ca_mg_g_kg,Ca²⁺ + Mg²⁺,tp_g_kg_mean,TP,negative,-0.30432013959780596,0.12274891923149944,0.3012928017500441,consistent_direction,false
+ca_mg_g_kg,Ca²⁺ + Mg²⁺,silt_clay_pct_mean,粉粒 + 黏粒,positive,0.6974936432218312,0.00005262699233873406,0.0004736429310486065,consistent_direction,true
+na_g_kg,Na⁺,tn_g_kg_mean,TN,negative,-0.4323996562251019,0.024287146962710754,0.09367899542759862,consistent_direction,true
+na_g_kg,Na⁺,cec_cmol_kg_mean,CEC,negative,-0.41251627564919957,0.032489456563435055,0.10965191590159332,consistent_direction,true
+na_g_kg,Na⁺,silt_clay_pct_mean,粉粒 + 黏粒,negative,-0.1556046993664905,0.4383248422104786,0.6574872633157179,consistent_direction,false

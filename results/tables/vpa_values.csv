@@ -1,0 +1,5 @@
+category,label,value,unit,source,provenance
+environmental_factors,环境因子,43,percent,Section 3.6,replotted_from_published_text
+DOM_characteristics,DOM 特征,23.9,percent,Section 3.6,replotted_from_published_text
+microbial_traits,微生物性状,23.1,percent,Section 3.6,replotted_from_published_text
+salt_ions,盐离子,10,percent,Section 3.6,replotted_from_published_text

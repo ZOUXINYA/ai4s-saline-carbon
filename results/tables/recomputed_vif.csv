@@ -1,0 +1,7 @@
+ion,label,vif,tolerance,high_collinearity,provenance
+ca_mg,Ca²⁺ + Mg²⁺,12.542004796341589,0.07973206965218932,true,recomputed_from_27_sample_means
+na,Na⁺,1.2494701875938847,0.800339223719862,false,recomputed_from_27_sample_means
+k,K⁺,1.7787307077145424,0.5621986485435343,false,recomputed_from_27_sample_means
+so4,SO₄²⁻,11.077339343579276,0.09027438529989848,true,recomputed_from_27_sample_means
+co3_hco3,HCO₃⁻ + CO₃²⁻,2.114143871524024,0.47300470581461873,false,recomputed_from_27_sample_means
+cl,Cl⁻,3.4724783692470864,0.28797875570836834,false,recomputed_from_27_sample_means
